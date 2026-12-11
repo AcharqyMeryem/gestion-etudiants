@@ -5,6 +5,7 @@ import com.universite.gestion.repository.EtudiantRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -33,16 +34,16 @@ public class EtudiantController {
     }
 
     // CREATE : ajouter un étudiant
-    @PostMapping
-    public ResponseEntity<Etudiant> ajouter(@RequestBody Etudiant etudiant) {
+            @PostMapping
+         public ResponseEntity<Etudiant> ajouter(@Valid @RequestBody Etudiant etudiant) {
         Etudiant cree = repository.save(etudiant);
         return ResponseEntity.status(HttpStatus.CREATED).body(cree);
-    }
+    }                                                     
 
     // UPDATE : modifier un étudiant
     @PutMapping("/{id}")
     public ResponseEntity<Etudiant> modifier(@PathVariable Long id,
-                                             @RequestBody Etudiant donnees) {
+                                             @Valid @RequestBody Etudiant donnees) {
         return repository.findById(id)
                 .map(etudiant -> {
                     etudiant.setNom(donnees.getNom());
