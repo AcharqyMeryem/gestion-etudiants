@@ -46,4 +46,7 @@ public class HomePage {
             driver.findElement(champ).sendKeys(valeur);
         }
     }
+        public void recharger() {
+        driver.navigate().refresh();
+    }
 }

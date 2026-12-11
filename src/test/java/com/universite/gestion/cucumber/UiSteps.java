@@ -66,6 +66,10 @@ public class UiSteps {
     public void leMessageAfficheEst(String message) {
         attendre().until(d -> message.equals(page.message()));
     }
+    @Quand("je recharge la page")
+    public void jeRechargeLaPage() {
+        page.recharger();
+    }
 
     private void saisir(String identifiant, String valeur) {
         if (!valeur.isEmpty()) {
