@@ -22,6 +22,7 @@ public class UiSteps {
     private int port;
 
     private WebDriver driver;
+    private HomePage page;
 
     @Before("@ui or @smoke")
     public void ouvrirLeNavigateur() {
@@ -31,6 +32,7 @@ public class UiSteps {
         }
         options.addArguments("--no-sandbox", "--disable-dev-shm-usage", "--window-size=1280,900");
         driver = new ChromeDriver(options);
+        page = new HomePage(driver, baseUrl());
     }
 
     @After("@ui or @smoke")
@@ -47,25 +49,22 @@ public class UiSteps {
 
     @Soit("je suis sur la page d'accueil")
     public void jeSuisSurLaPageDAccueil() {
-        driver.get(baseUrl());
+        page.ouvrir();
     }
 
     @Quand("j'ajoute depuis l'interface l'étudiant {string} avec l'email {string}")
     public void jAjouteDepuisLInterface(String nom, String email) {
-        saisir("nom", nom);
-        saisir("email", email);
-        driver.findElement(By.id("ajouter")).click();
+        page.ajouter(nom, email);
     }
 
     @Alors("l'étudiant {string} apparaît dans la liste affichée")
     public void lEtudiantApparait(String nom) {
-        attendre().until(d -> d.findElements(By.cssSelector("#liste .etudiant"))
-                .stream().anyMatch(li -> li.getText().contains(nom)));
+        attendre().until(d -> page.noms().stream().anyMatch(texte -> texte.contains(nom)));
     }
 
     @Alors("le message affiché est {string}")
     public void leMessageAfficheEst(String message) {
-        attendre().until(d -> message.equals(d.findElement(By.id("message")).getText()));
+        attendre().until(d -> message.equals(page.message()));
     }
 
     private void saisir(String identifiant, String valeur) {
