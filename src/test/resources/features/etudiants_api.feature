@@ -23,7 +23,8 @@ Fonctionnalité: Gestion des étudiants via l'API
 
   Plan du Scénario: Refuser un email invalide
     Quand j'ajoute l'étudiant "Karim" avec l'email "<email>"
-    Alors la réponse a le code 400
+    Alors l'ajout est refusé
+    Et la liste contient 0 étudiant
 
     Exemples:
       | email        |
