@@ -1,3 +1,7 @@
+data:
+  DB_URL: jdbc:postgresql://db:5432/universite
+  MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE: readinessState,db
+
 apiVersion: v1
 kind: ConfigMap
 metadata:
