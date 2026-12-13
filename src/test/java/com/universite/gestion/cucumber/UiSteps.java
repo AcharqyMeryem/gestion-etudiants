@@ -15,7 +15,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.beans.factory.annotation.Value;
-
+import org.openqa.selenium.StaleElementReferenceException;
 public class UiSteps {
 
     @Value("${local.server.port}")
@@ -23,7 +23,7 @@ public class UiSteps {
 
     private WebDriver driver;
     private HomePage page;
-
+    private String nomAjoute;
     @Before("@ui or @smoke")
     public void ouvrirLeNavigateur() {
         ChromeOptions options = new ChromeOptions();
@@ -77,12 +77,27 @@ public class UiSteps {
         }
     }
 
-    private WebDriverWait attendre() {
-        return new WebDriverWait(driver, Duration.ofSeconds(5));
+       private WebDriverWait attendre() {
+        WebDriverWait attente = new WebDriverWait(driver, Duration.ofSeconds(5));
+        attente.ignoring(StaleElementReferenceException.class);
+        return attente;
     }
 
     private String baseUrl() {
         String externe = System.getProperty("app.baseUrl");
         return externe != null ? externe : "http://localhost:" + port;
+    }
+    @Quand("j'ajoute depuis l'interface un étudiant avec un email unique")
+    public void jAjouteUnEtudiantUnique() {
+        String suffixe = String.valueOf(System.currentTimeMillis());
+        nomAjoute = "Smoke " + suffixe;
+        saisir("nom", nomAjoute);
+        saisir("email", "smoke" + suffixe + "@univ.ma");
+        driver.findElement(By.id("ajouter")).click();
+    }
+
+    @Alors("l'étudiant ajouté apparaît dans la liste affichée")
+    public void lEtudiantAjouteApparait() {
+        lEtudiantApparait(nomAjoute);
     }
 }
